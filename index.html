@@ -1,29 +1,79 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>见字如面</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#593e3b;background:#f6e6df;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 40% 28%,#fff8efac,transparent 72%),repeating-linear-gradient(90deg,#bc726509 0 15px,transparent 15px 32px),repeating-linear-gradient(#bc726509 0 15px,transparent 15px 32px);z-index:-1}
-main{height:100svh;min-height:460px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(36px,8vh,88px);overflow:hidden}button{font:inherit;cursor:pointer;border:none;background:none;color:#924c49;letter-spacing:.16em;padding:12px}h1{font-size:clamp(23px,5vw,32px);letter-spacing:.13em;font-weight:500;margin:0;text-align:center}small{display:block;text-align:center;font:italic 21px Georgia;color:#ae655e;margin-bottom:14px;letter-spacing:.06em}
-#env{position:relative;width:min(78vw,430px);aspect-ratio:1.56;background:#cda48d;border-radius:5px;box-shadow:0 22px 28px -10px #6f361e42,0 3px 6px #693a2a21;transform:rotate(-5deg);perspective:1100px;animation:arrive 1s ease both}
-#env>*{position:absolute;inset:0;border-radius:4px}#note{inset:5% 5% 1%;background:#fffdf4;transition:transform .7s .55s}#fold{background:linear-gradient(35deg,#efd6be,#fff2db);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}#front{background:linear-gradient(#e6c7ab,#fff3de);clip-path:polygon(0 100%,50% 38%,100% 100%)}#lid{filter:drop-shadow(0 3px 2px #683b262d);transform-origin:top;transition:transform .6s .13s}#lid:before{content:"";display:block;height:100%;background:linear-gradient(165deg,#fff8e9,#f6dcc1);clip-path:polygon(0 0,100% 0,100% 5%,53% 60%,50% 61%,47% 60%,0 5%)}
-#seal{inset:55% auto auto 50%;transform:translate(-50%,-50%);width:19%;aspect-ratio:1;border-radius:47% 53% 49% 46%;background:linear-gradient(145deg,#e58676,#992e37 75%);box-shadow:inset 2px 2px 3px #ffbda6,inset -2px -3px 3px #752b29,0 4px 5px #692a244d;display:grid;place-items:center;transition:.26s}#seal:before{content:'♥';display:grid;place-items:center;width:74%;height:74%;border-radius:50%;box-shadow:inset 1px 2px 3px #702225,1px 1px 2px #f2977f;font:clamp(23px,6vw,36px) Georgia;color:#bc4949;text-shadow:-1px -1px 1px #792226,1px 1px 1px #fca28d}
-#env svg{width:47%;inset:auto -9% -13% auto;transform:rotate(10deg);filter:drop-shadow(2px 4px 2px #64331c26)}
-.open #seal,.open svg{opacity:0}.open #lid{transform:rotateX(180deg);z-index:-1}.open #note{transform:translateY(-65%)}.open main{opacity:0;transition:opacity .45s .88s}article{margin:clamp(12px,4vw,52px) auto;background:#fffaf1;width:min(94%,700px);padding:clamp(32px,7vw,72px) clamp(22px,6vw,62px);box-shadow:0 10px 44px #7b41321a;animation:arrive .8s both}p{font-size:1.1rem;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;margin:1.2em 0}p:first-child{text-align:center;color:#914f4a;font-size:1.36rem;line-height:1.65;text-wrap:balance;margin:0 auto 2em;max-width:13em}p:nth-child(2){font-weight:bold}p:nth-last-of-type(-n+2){text-align:right;margin:0}article button{display:block;margin:46px auto 0} [hidden]{display:none!important}@keyframes arrive{from{opacity:0;translate:0 34px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}body{--bg:#e7f5ff;--line:#78a7d21c;--ink:#41455f;--pop:#5881ad;--edge:#afd3ee;--paper:#fffef8;--wax:#f882a3;--dark:#c65173;margin:0;color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);background-image:linear-gradient(90deg,var(--line) 50%,transparent 50%),linear-gradient(var(--line) 50%,transparent 50%);background-size:38px 38px}
+body.dog{--bg:#fff1d9;--line:#f3ad6621;--ink:#634538;--pop:#b66741;--edge:#f1c58e;--wax:#ff906c;--dark:#ca5743}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 0;gap:clamp(8px,2vh,25px);overflow:hidden;background:radial-gradient(ellipse at center,#fffaf6b0,transparent 69%)}button{cursor:pointer;background:transparent;border:0;color:inherit;font:inherit;padding:0;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px dashed var(--pop);outline-offset:6px}
+h1{margin:0;font-size:clamp(22px,6.2vw,32px);letter-spacing:.055em}small{display:block;font:italic bold 21px Georgia;color:var(--pop);margin-bottom:12px;letter-spacing:.03em}small:before,small:after{content:'✦';display:inline-block;color:var(--wax);margin:0 12px;font-size:14px}
+#env{width:min(100%,510px,65svh);min-width:300px;position:relative}svg{display:block;overflow:visible;width:100%}#go,#close{background:var(--paper);border:2px solid var(--ink);border-radius:50px;box-shadow:0 4px var(--ink);padding:12px 26px;font-weight:650;letter-spacing:.08em}#go:active,#close:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
+.hop,.tail,.blink,.seal,.flap,.tug,.ear,.spark,.sheet{transform-box:fill-box;transform-origin:center bottom}
+.hop{animation:hop 2s ease-in-out infinite}.right .hop{animation-delay:-.7s}.tug .hop{animation-delay:-1.3s}.tail{animation:wag .8s ease-in-out infinite alternate;transform-origin:12% 85%}.blink{transform-origin:center;animation:blink 4s infinite}.right .blink{animation-delay:-2s}.ear{transform-origin:top;animation:wag 1s infinite alternate}.spark,.seal{transform-origin:center;animation:pulse 1.6s ease-in-out infinite alternate}.spark{animation-delay:-.8s}
+@keyframes pulse{to{transform:scale(1.08) rotate(4deg)}}@keyframes wag{to{transform:rotate(14deg)}}@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes hop{0%,52%,100%{transform:none}60%{transform:scale(1.08,.9)}76%{transform:translateY(-22px) rotate(-5deg)}90%{transform:scale(1.06,.94)}}
+.flap{transform-origin:top}.flap{opacity:0}.open .flap{animation:flip .29s .51s ease-out forwards}.topflap{transform-box:fill-box;transform-origin:top}.open .topflap{animation:lift .29s .22s ease-in forwards}@keyframes lift{to{transform:scaleY(0)}}.open .seal{animation:pop .35s forwards}.open .tug .hop{animation:none}.open .tug{animation:pull 2.55s both}.open .sheet{animation:draw 2.55s both}.open h1,.open #go{opacity:0;transition:.28s}.open main{animation:exit .42s 2.16s forwards}.open .side{animation:cheer .55s infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+@keyframes cheer{to{transform:translateY(-15px) rotate(6deg)}}@keyframes exit{to{opacity:0;transform:translateY(-25px)}}@keyframes flip{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:scaleY(-.85)}}@keyframes pop{45%{transform:scale(1.26)}100%{transform:scale(.2) rotate(25deg);opacity:0}}
+@keyframes pull{0%,14%{transform:none}32%{transform:translate(-48px,-54px) rotate(-14deg)}46%,51%{transform:translate(-100px,16px) rotate(-4deg)}65%{transform:translate(-100px,0px) rotate(3deg)}86%,100%{transform:translate(-100px,-102px) rotate(-4deg)}}
+@keyframes draw{0%,51%{transform:none}65%{transform:translateY(-16px)}86%,100%{transform:translateY(-118px)}}
+article{width:min(94%,670px);margin:40px auto;padding:32px clamp(21px,6vw,56px) 40px;background:var(--paper);border:2px solid var(--edge);border-radius:23px;box-shadow:0 6px var(--edge),0 16px 32px #463e5510;position:relative;animation:enter .65s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(45px) rotate(-2deg)}}
+article:before{content:'';position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);width:108px;height:29px;background:repeating-linear-gradient(45deg,#ffc0c9 0 9px,#ffdee2 9px 18px);opacity:.85}
+#friends{width:190px;margin:auto}p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.08rem;line-height:2;margin:1.2em 0}p:first-of-type{max-width:14em;text-align:center;margin:.7em auto 1.5em;font-size:1.25rem;line-height:1.6;color:var(--pop);font-weight:bold;text-wrap:balance}p:nth-of-type(2){font-weight:bold;border-top:2px dashed var(--edge);padding-top:24px}p:nth-last-of-type(-n+2){text-align:right;margin:0;color:var(--pop);font-weight:600}#close{display:block;margin:30px auto 0;font-size:15px}.trail{width:86px;margin:18px auto 0}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<main><h1><small>For you</small><span id="who">见字如面</span></h1>
-<button id="env" aria-label="拆信" disabled><i id="note"></i><i id="fold"></i><i id="front"></i><i id="lid"></i><i id="seal"></i>
-<svg viewBox="0 0 160 170" aria-hidden="true"><defs><g id="flower"><path fill="#c46460" d="M0 8Q-23 0-18-14Q-13-21-6-14Q1-32 9-16Q26-21 17-3Q13 6 0 8"/><path fill="#eea195" d="M-17-14Q0-12 4 6Q-15 4-17-14M17-13Q4-11-2 7Q18 3 17-13"/><path fill="#738069" d="M0 11L-12 1L0 6L12 0Z"/></g></defs><path fill="none" stroke="#748065" stroke-width="2" d="M9 158Q74 107 117 33M52 119L70 63M76 91L134 78"/><path fill="#819074" d="M48 124Q9 117 16 85Q44 90 48 124M54 118Q74 145 107 115Q79 107 54 118M91 73Q69 40 86 21Q103 39 91 73M100 84Q139 85 137 110Q111 107 100 84M58 101Q36 85 43 62Q61 75 58 101"/><use href="#flower" transform="translate(120 32) rotate(33)"/><use href="#flower" transform="translate(69 58) scale(.76)"/><use href="#flower" transform="translate(135 75) rotate(60) scale(.67)"/></svg></button>
-<button id="go" disabled>请使用完整的专属链接打开</button></main><article hidden></article>
+<main><h1><small>Special delivery</small><span id="who">见字如面</span></h1><button disabled id="env" aria-label="点爪印火漆拆信"></button><button disabled id="go">请使用完整的专属链接打开</button></main>
+<article hidden><div id="friends"></div></article>
 <script src="data.js"></script><script>
-const page=document.querySelector('article'),cover=document.querySelector('main'),env=document.querySelector('#env'),go=document.querySelector('#go')
+const $=s=>document.querySelector(s),page=$('article'),cover=$('main'),env=$('#env'),go=$('#go')
+const paw='<g stroke="none"><ellipse cx="-14" cy="-4" rx="4.4" ry="6" transform="rotate(-18 -14 -4)"/><ellipse cx="-5" cy="-12" rx="4.4" ry="6"/><ellipse cx="5" cy="-12" rx="4.4" ry="6"/><ellipse cx="14" cy="-4" rx="4.4" ry="6" transform="rotate(18 14 -4)"/><path d="M-12 8Q0-12 12 8Q17 20 0 15Q-17 20-12 8"/></g>'
+function pet(dog,i){
+const fur=['#fffdf7','#ffcd82','#abaecc'][i],patch=dog?['#bc7954','#b76a38','#595574'][i]:['#f6ac70','#db8b4c','#74789d'][i],ink='#503f46'
+return `<g stroke="${ink}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="${fur}">
+<g class="tail"><path d="M19 78Q54 87 48 55" stroke-width="14" fill="none"/><path d="M19 78Q54 87 48 55" stroke="${patch}" stroke-width="8" fill="none"/></g>
+<path d="M-25 55Q-46 100 0 94Q46 100 25 55Z"/><ellipse cy="79" rx="17" ry="14" fill="#fffaf0" stroke="none"/>
+${dog?'':`<path d="M-38 36L-37 5Q-36-1-30 3L-11 17Q0 14 11 17L30 3Q36-1 37 5L38 36" /><path d="M-32 29L-31 10L-18 20M32 29L31 10L18 20" stroke="none" fill="#ffacaf"/>`}
+<path d="M-37 31Q-49 67 0 68Q49 67 37 31Q30 11 0 14Q-30 11-37 31Z" stroke="none"/>
+<path d="M-37 31Q-49 67 0 68Q49 67 37 31${dog?'Q30 11 0 14Q-30 11-37 31':''}" fill="none"/>
+${dog?`<ellipse cx="-17" cy="35" rx="14" ry="16" fill="${patch}" stroke="none"/><g fill="${patch}">${[-1,1].map(x=>`<g transform="scale(${x} 1)"><path class="ear" d="M21 18Q39 2 51 35Q59 60 39 54Q30 48 28 30Z"/></g>`).join('')}</g><ellipse cy="51" rx="18" ry="13" stroke="none" fill="#fff5e6"/>`:`<path d="M-12 18l3 8M0 17v11M12 18l-3 8" stroke="${patch}" stroke-width="5"/><path d="M-32 47l-13-3M-32 52l-12 4M32 47l13-3M32 52l12 4" stroke-width="2.5"/>`}
+<g fill="#ffacac" stroke="none"><ellipse cx="-24" cy="49" rx="7" ry="4"/><ellipse cx="24" cy="49" rx="7" ry="4"/></g>
+<g class="blink">${[-16,16].map(x=>i===1?`<path d="M${x-5} 41q5-9 10 0" fill="none"/>`:`<ellipse cx="${x}" cy="39" rx="4.2" ry="5.8" fill="#392f38" stroke="none"/><circle cx="${x-1}" cy="37" r="1.6" fill="white" stroke="none"/>`).join('')}</g>
+${dog?'<path d="M-6 52v4a6 7 0 0012 0v-4" fill="#ff8797"/>':''}
+<path d="M-9 50Q-5 56 0 49Q5 56 9 50" fill="none" stroke-width="2.4"/><path d="M-4 45Q0 43 4 45L0 49Z" fill="${dog?ink:'#fa9098'}" stroke-width="2"/>
+<path fill="${['#ff8ba7','#8dc6bc','#ffc558'][i]}" d="M0 73Q-24 57-17 82Q-13 85 0 77Q24 89 17 67Q12 65 0 73Z" stroke-width="2.4"/>
+<ellipse cx="-19" cy="91" rx="12" ry="9"/><ellipse cx="19" cy="91" rx="12" ry="9"/></g>`
+}
+function paint(dog){
+document.body.classList.toggle('dog',dog)
+const friend=(x,y,s,i,cl)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cl}"><g class="hop">${pet(dog,i)}</g></g></g>`
+const stars=[[55,89,1],[375,126,.78],[320,353,.72],[155,59,.6],[50,206,.56],[395,215,.5]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="spark" d="M0-15Q2-2 13 0Q2 2 0 15Q-2 2-13 0Q-2-2 0-15Z" fill="#ffda70" stroke="#ac7246" stroke-width="2"/></g>`).join('')
+env.innerHTML=`<svg viewBox="0 0 440 390" aria-hidden="true">${stars}
+<ellipse cx="218" cy="325" rx="173" ry="15" fill="var(--pop)" opacity=".15"/>
+<g stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round">
+<rect x="80" y="130" width="280" height="187" rx="14" fill="var(--edge)"/>
+<path class="flap" d="M81 140Q80 130 94 130H346Q360 130 359 140L235 234Q220 246 205 234Z" fill="#ffdfdf"/>
+<g class="sheet"><rect x="94" y="146" width="252" height="163" rx="9" fill="#fffdf6" stroke-width="2.5"/>
+<g transform="translate(220 208)" fill="var(--wax)">${paw}</g><path d="M135 247H305M148 266H292M164 285H276" stroke="var(--edge)" stroke-linecap="round"/></g>
+<path d="M80 143L220 235L360 143V302Q360 317 346 317H94Q80 317 80 302Z" fill="#fff4de"/>
+<path d="M83 311L207 215Q220 205 233 215L357 311Q355 317 346 317H94Q85 317 83 311Z" fill="#fff9e9"/>
+<path d="M95 303H345" stroke="var(--edge)" stroke-width="3" stroke-dasharray="7 6"/>
+<g class="topflap"><path d="M81 144Q80 130 94 130H346Q360 130 359 144L235 235Q220 247 205 235Z" fill="#fffaf0"/><path d="M96 143L220 232L344 143" stroke="var(--wax)" stroke-width="2" stroke-dasharray="6 6" fill="none"/></g>
+<g transform="translate(220 227)"><g class="seal"><path d="M0-35Q16-40 23-28Q39-22 35-6Q44 9 31 21Q27 37 11 35Q-2 45-16 35Q-33 35-35 18Q-46 5-36-9Q-38-25-21-30Q-12-40 0-35Z" fill="var(--wax)" stroke="var(--dark)"/><circle r="27" fill="none" stroke="var(--dark)" stroke-width="2.5"/><path d="M-22-22Q-17-28-10-28" stroke="white" stroke-linecap="round"/><g fill="#fff7e6">${paw}</g></g></g></g>
+${friend(81,240,1.04,1,'side')}${friend(360,249,.96,2,'side right')}${friend(320,38,1,0,'tug')}
+</svg>`
+$('#friends').innerHTML='<svg viewBox="0 0 300 118" aria-hidden="true">'+[1,0,2].map((i,j)=>`<g transform="translate(${56+94*j} ${j===1?5:24}) scale(${j===1?1:.83})">${pet(dog,i)}</g>`).join('')+'</svg>'
+}
 async function read(){
 const [n,...rest]=location.hash.slice(1),raw=Uint8Array.from(atob(mail[n]),x=>x.charCodeAt(0)),k=await crypto.subtle.importKey('raw',Uint8Array.from(rest.join('').match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
 const lines=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12))).split(/\n+/)
-document.querySelector('#who').textContent=lines[1].replace(/^To:\s*/,'致')
-for(const line of lines){let p=document.createElement('p');p.textContent=line;page.append(p)}
-let close=document.createElement('button');close.textContent='收好这封信';page.append(close)
-close.onclick=()=>{page.hidden=true;cover.hidden=false;document.body.className='';scrollTo(0,0);env.focus()}
-go.disabled=env.disabled=false;go.textContent='轻点拆信'
-go.onclick=env.onclick=()=>{if(document.body.className)return;document.body.className='open';setTimeout(()=>{cover.hidden=true;page.hidden=false;scrollTo(0,0)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1320)}
+show(lines,n==='1')}
+function show(lines,dog){
+paint(dog)
+$('#who').textContent=lines[1].replace(/^To:\s*/,'致')
+for(const line of lines){const p=document.createElement('p');p.textContent=line;if(!page.querySelector("p"))p.insertBefore(document.createElement("br"),p.firstChild.splitText(8));page.append(p)}
+const trail=document.createElement('div');trail.className='trail';trail.innerHTML='<svg viewBox="0 0 140 54" fill="var(--edge)" aria-hidden="true">'+[20,70,120].map((x,i)=>`<g transform="translate(${x} ${i===1?20:34}) rotate(${i===1?14:-14}) scale(.74)">${paw}</g>`).join('')+'</svg>';page.append(trail)
+const close=document.createElement('button');close.id='close';close.textContent='收好这封信';page.append(close)
+close.onclick=()=>{page.hidden=true;cover.hidden=false;document.body.classList.remove('open');scrollTo(0,0);env.focus({preventScroll:true})}
+go.disabled=env.disabled=false;go.textContent='轻点爪印，拆开信封'
+go.onclick=env.onclick=()=>{if(document.body.classList.contains('open'))return;document.body.classList.add('open');setTimeout(()=>{cover.hidden=true;page.hidden=false;scrollTo(0,0)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:2540)}
 }
+paint(false)
 if(location.hash)read().catch(()=>go.textContent='请复制完整链接，在浏览器中打开')
 onhashchange=()=>location.reload()
 </script></html>
