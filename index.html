@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>见字如面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#593e3b;background:#f6e6df;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 40% 28%,#fff8efac,transparent 72%),repeating-linear-gradient(90deg,#bc726509 0 15px,transparent 15px 32px),repeating-linear-gradient(#bc726509 0 15px,transparent 15px 32px);z-index:-1}
+main{height:100svh;min-height:460px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(36px,8vh,88px);overflow:hidden}button{font:inherit;cursor:pointer;border:none;background:none;color:#924c49;letter-spacing:.16em;padding:12px}h1{font-size:clamp(23px,5vw,32px);letter-spacing:.13em;font-weight:500;margin:0;text-align:center}small{display:block;text-align:center;font:italic 21px Georgia;color:#ae655e;margin-bottom:14px;letter-spacing:.06em}
+#env{position:relative;width:min(78vw,430px);aspect-ratio:1.56;background:#cda48d;border-radius:5px;box-shadow:0 22px 28px -10px #6f361e42,0 3px 6px #693a2a21;transform:rotate(-5deg);perspective:1100px;animation:arrive 1s ease both}
+#env>*{position:absolute;inset:0;border-radius:4px}#note{inset:5% 5% 1%;background:#fffdf4;transition:transform .7s .55s}#fold{background:linear-gradient(35deg,#efd6be,#fff2db);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}#front{background:linear-gradient(#e6c7ab,#fff3de);clip-path:polygon(0 100%,50% 38%,100% 100%)}#lid{filter:drop-shadow(0 3px 2px #683b262d);transform-origin:top;transition:transform .6s .13s}#lid:before{content:"";display:block;height:100%;background:linear-gradient(165deg,#fff8e9,#f6dcc1);clip-path:polygon(0 0,100% 0,100% 5%,53% 60%,50% 61%,47% 60%,0 5%)}
+#seal{inset:55% auto auto 50%;transform:translate(-50%,-50%);width:19%;aspect-ratio:1;border-radius:47% 53% 49% 46%;background:linear-gradient(145deg,#e58676,#992e37 75%);box-shadow:inset 2px 2px 3px #ffbda6,inset -2px -3px 3px #752b29,0 4px 5px #692a244d;display:grid;place-items:center;transition:.26s}#seal:before{content:'♥';display:grid;place-items:center;width:74%;height:74%;border-radius:50%;box-shadow:inset 1px 2px 3px #702225,1px 1px 2px #f2977f;font:clamp(23px,6vw,36px) Georgia;color:#bc4949;text-shadow:-1px -1px 1px #792226,1px 1px 1px #fca28d}
+#env svg{width:47%;inset:auto -9% -13% auto;transform:rotate(10deg);filter:drop-shadow(2px 4px 2px #64331c26)}
+.open #seal,.open svg{opacity:0}.open #lid{transform:rotateX(180deg);z-index:-1}.open #note{transform:translateY(-65%)}.open main{opacity:0;transition:opacity .45s .88s}article{margin:clamp(12px,4vw,52px) auto;background:#fffaf1;width:min(94%,700px);padding:clamp(32px,7vw,72px) clamp(22px,6vw,62px);box-shadow:0 10px 44px #7b41321a;animation:arrive .8s both}p{font-size:1.1rem;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;margin:1.2em 0}p:first-child{text-align:center;color:#914f4a;font-size:1.36rem;line-height:1.65;text-wrap:balance;margin:0 auto 2em;max-width:13em}p:nth-child(2){font-weight:bold}p:nth-last-of-type(-n+2){text-align:right;margin:0}article button{display:block;margin:46px auto 0} [hidden]{display:none!important}@keyframes arrive{from{opacity:0;translate:0 34px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main><h1><small>For you</small><span id="who">见字如面</span></h1>
+<button id="env" aria-label="拆信" disabled><i id="note"></i><i id="fold"></i><i id="front"></i><i id="lid"></i><i id="seal"></i>
+<svg viewBox="0 0 160 170" aria-hidden="true"><defs><g id="flower"><path fill="#c46460" d="M0 8Q-23 0-18-14Q-13-21-6-14Q1-32 9-16Q26-21 17-3Q13 6 0 8"/><path fill="#eea195" d="M-17-14Q0-12 4 6Q-15 4-17-14M17-13Q4-11-2 7Q18 3 17-13"/><path fill="#738069" d="M0 11L-12 1L0 6L12 0Z"/></g></defs><path fill="none" stroke="#748065" stroke-width="2" d="M9 158Q74 107 117 33M52 119L70 63M76 91L134 78"/><path fill="#819074" d="M48 124Q9 117 16 85Q44 90 48 124M54 118Q74 145 107 115Q79 107 54 118M91 73Q69 40 86 21Q103 39 91 73M100 84Q139 85 137 110Q111 107 100 84M58 101Q36 85 43 62Q61 75 58 101"/><use href="#flower" transform="translate(120 32) rotate(33)"/><use href="#flower" transform="translate(69 58) scale(.76)"/><use href="#flower" transform="translate(135 75) rotate(60) scale(.67)"/></svg></button>
+<button id="go" disabled>请使用完整的专属链接打开</button></main><article hidden></article>
+<script src="data.js"></script><script>
+const page=document.querySelector('article'),cover=document.querySelector('main'),env=document.querySelector('#env'),go=document.querySelector('#go')
+async function read(){
+const [n,...rest]=location.hash.slice(1),raw=Uint8Array.from(atob(mail[n]),x=>x.charCodeAt(0)),k=await crypto.subtle.importKey('raw',Uint8Array.from(rest.join('').match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
+const lines=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12))).split(/\n+/)
+document.querySelector('#who').textContent=lines[1].replace(/^To:\s*/,'致')
+for(const line of lines){let p=document.createElement('p');p.textContent=line;page.append(p)}
+let close=document.createElement('button');close.textContent='收好这封信';page.append(close)
+close.onclick=()=>{page.hidden=true;cover.hidden=false;document.body.className='';scrollTo(0,0);env.focus()}
+go.disabled=env.disabled=false;go.textContent='轻点拆信'
+go.onclick=env.onclick=()=>{if(document.body.className)return;document.body.className='open';setTimeout(()=>{cover.hidden=true;page.hidden=false;scrollTo(0,0)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1320)}
+}
+if(location.hash)read().catch(()=>go.textContent='请复制完整链接，在浏览器中打开')
+onhashchange=()=>location.reload()
+</script></html>
